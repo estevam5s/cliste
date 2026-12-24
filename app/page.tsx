@@ -4,7 +4,6 @@ import { ProblemSolutionSection } from "@/components/problem-solution-section"
 import Aurora from "@/components/Aurora"
 import { FeaturesSection } from "@/components/features-section"
 import { AITeamSection } from "@/components/ai-team-section"
-import { TestimonialsSection } from "@/components/testimonials-section"
 import { ROICalculatorSection } from "@/components/roi-calculator-section"
 import { PricingSection } from "@/components/pricing-section"
 import { CTASection } from "@/components/cta-section"
@@ -23,7 +22,6 @@ export default function HomePage() {
           <ProblemSolutionSection />
           <FeaturesSection />
           <AITeamSection />
-          <TestimonialsSection />
           <ROICalculatorSection />
           <PricingSection />
           <CTASection />

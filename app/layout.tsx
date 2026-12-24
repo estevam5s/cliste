@@ -60,8 +60,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = seo.meta_title || "Cliste · Sistema de gestão para barbearias"
   const description = seo.meta_description ||
     "Cliste é o sistema da barbearia: agenda online, clientes, barbeiros e comissões, caixa e atendimento com IA no WhatsApp 24h."
-  const base = seo.canonical_base || "https://saas-barbearia-salaodebeleza.vercel.app"
-  const ogImage = seo.og_image || `${base}/saas.png`
+  // O endereço antigo saiu do ar: se ainda estiver gravado em /admin → SEO, vale o atual.
+  const vale = (v?: string) => (v && !v.includes("saas-barbearia-salaodebeleza") ? v : undefined)
+  const base = vale(seo.canonical_base) || "https://cliste.sysresearch.com.br"
+  const ogImage = vale(seo.og_image) || `${base}/compartilhar.png`
   const twitter = seo.twitter_handle || "@cliste"
   const keywords = seo.keywords
     ? String(seo.keywords).split(",").map((s: string) => s.trim()).filter(Boolean)

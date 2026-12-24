@@ -10,7 +10,6 @@ import { supabase } from "@/lib/supabase"
 const navigation = [
   { name: "Recursos", href: "#features" },
   { name: "IA no WhatsApp", href: "#ai-team" },
-  { name: "Depoimentos", href: "#testimonials" },
   { name: "Planos e Preços", href: "#pricing" },
   { name: "Contato", href: "/contato" },
 ]

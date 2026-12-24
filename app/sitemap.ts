@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BASE = process.env.NEXT_PUBLIC_APP_URL || "https://saas-barbearia-salaodebeleza.vercel.app";
+const BASE = process.env.NEXT_PUBLIC_APP_URL || "https://cliste.sysresearch.com.br";
 
 // Sitemap gerado automaticamente para indexação no Google e outros buscadores.
 export default function sitemap(): MetadataRoute.Sitemap {

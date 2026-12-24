@@ -1,10 +1,10 @@
 // Notificações por e-mail — provider-agnostic, SEM dependências (usa fetch).
 // Suporta Resend (RESEND_API_KEY) e Brevo (BREVO_API_KEY). Sem chave = no-op
 // silencioso (apenas loga), então é seguro deixar plugado mesmo sem configurar.
-// Cliste e https://saas-barbearia-salaodebeleza.vercel.app são preenchidos por SaaS na cópia.
+// Cliste e https://cliste.sysresearch.com.br são preenchidos por SaaS na cópia.
 
 const APP_NAME = "Cliste";
-const APP_URL = "https://saas-barbearia-salaodebeleza.vercel.app";
+const APP_URL = "https://cliste.sysresearch.com.br";
 const FROM = process.env.EMAIL_FROM || `${APP_NAME} <nao-responda@estevamsouza.com.br>`;
 
 export async function sendEmail(to: string, subject: string, html: string): Promise<boolean> {

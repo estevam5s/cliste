@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BASE = process.env.NEXT_PUBLIC_APP_URL || "https://saas-barbearia-salaodebeleza.vercel.app";
+const BASE = process.env.NEXT_PUBLIC_APP_URL || "https://cliste.sysresearch.com.br";
 
 export default function robots(): MetadataRoute.Robots {
   return {

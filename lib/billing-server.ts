@@ -33,7 +33,7 @@ export const admin = new Proxy({} as ReturnType<typeof createClient>, {
   },
 });
 
-export const siteUrl = () => process.env.VITE_SITE_URL || process.env.NEXT_PUBLIC_APP_URL || "https://saas-barbearia-salaodebeleza.vercel.app";
+export const siteUrl = () => process.env.VITE_SITE_URL || process.env.NEXT_PUBLIC_APP_URL || "https://cliste.sysresearch.com.br";
 
 // usuário a partir do header Authorization: Bearer <jwt>
 export async function getUserFromReq(req: Request) {
