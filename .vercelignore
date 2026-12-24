@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+credenciais*.txt
+.sec-scan
+.next
+node_modules
+._*
+.DS_Store
+AGENTS.md
+*.log
+package-lock.json
