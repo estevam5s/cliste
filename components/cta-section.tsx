@@ -35,14 +35,14 @@ export function CTASection() {
       <div className="relative max-w-4xl mx-auto">
         <div className="fade-in-element opacity-0 translate-y-8 transition-all duration-1000 ease-out text-center p-8 md:p-10 rounded-3xl border border-white/20 bg-[radial-gradient(35%_128px_at_50%_0%,theme(backgroundColor.white/15%),theme(backgroundColor.white/5%))]">
           <h3 className="text-2xl md:text-3xl lg:text-4xl font-light text-white mb-6 text-balance leading-tight">
-            Crie sua conta e comece{" "}
+            Troque o caderno{" "}
             <span className="font-medium italic bg-gradient-to-r from-white to-slate-200 bg-clip-text text-transparent">
-              grátis hoje
+              por uma agenda de verdade
             </span>
-            {" "}— sem cartão de crédito.
+            .
           </h3>
           <p className="text-lg text-white/70 mb-8 max-w-2xl mx-auto leading-relaxed">
-            Em poucos minutos você ativa o atendimento com IA, a agenda online e o CRM do seu negócio. Faça upgrade quando quiser.
+            Cadastre os serviços e os barbeiros e já pode marcar o primeiro horário. O plano Inicial é gratuito.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

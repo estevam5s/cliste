@@ -1,5 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { PricingPlans } from "@/components/pricing-plans";
+import { withBarberCopy } from "@/lib/plans-copy";
 
 async function getPlans() {
   const admin = createClient(
@@ -8,7 +9,7 @@ async function getPlans() {
     { auth: { autoRefreshToken: false, persistSession: false } },
   );
   const { data } = await admin.from("plans").select("*").order("sort_order");
-  return data || [];
+  return withBarberCopy((data || []) as any[]);
 }
 
 // Seção de planos exibida na própria home (id=pricing para a navbar).
@@ -25,7 +26,7 @@ export async function PricingSection() {
             Planos que crescem com o seu negócio
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-slate-400">
-            Do autônomo à rede com várias unidades. Atendimento com IA, agendamento e CRM — em Reais, cancele quando quiser.
+            Do autônomo à rede com várias unidades. Agenda, caixa, comissões e clientes, em reais. Cancele quando quiser.
           </p>
         </div>
         <PricingPlans plans={plans as any} />

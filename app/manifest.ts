@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Cliste · Sistema para barbearias",
     short_name: "Cliste",
-    description: "Agenda, clientes, barbeiros, comissões e atendimento com IA no WhatsApp para a sua barbearia.",
+    description: "Agenda, clientes, barbeiros, comissões e caixa da sua barbearia.",
     start_url: "/dashboard",
     scope: "/",
     display: "standalone",

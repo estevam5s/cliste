@@ -29,7 +29,7 @@ export const PLAN_COPY: Record<string, { description: string; features: string[]
       "Agendamentos ilimitados e 500 clientes novos por mês",
       "Comissão por barbeiro calculada sozinha",
       "Caixa do dia por forma de pagamento (Pix, dinheiro, cartão)",
-      "Atendente de IA no WhatsApp com 1.000 conversas por mês",
+      "Atendente de IA no WhatsApp, ativada sob pedido (até 1.000 conversas por mês)",
       "Clientes sumidos com mensagem de volta pronta",
       "Exportação para Google Agenda e planilhas",
       "Suporte por e-mail e chat em até 24h úteis",
@@ -40,7 +40,7 @@ export const PLAN_COPY: Record<string, { description: string; features: string[]
     features: [
       "Tudo do Starter, mais:",
       "Até 10 barbeiros e 2 unidades",
-      "5.000 conversas com IA por mês e 2.500 clientes novos",
+      "2.500 clientes novos por mês e até 5.000 conversas com a IA, quando ativada",
       "IA treinada com seus serviços, preços e horários",
       "Relatórios de pico, retorno de clientes e faltas",
       "Fechamento de caixa e comissões em CSV",

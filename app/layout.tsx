@@ -59,7 +59,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const seo = await getSeo()
   const title = seo.meta_title || "Cliste · Sistema de gestão para barbearias"
   const description = seo.meta_description ||
-    "Cliste é o sistema da barbearia: agenda online, clientes, barbeiros e comissões, caixa e atendimento com IA no WhatsApp 24h."
+    "Cliste é o sistema da barbearia: agenda online, clientes, barbeiros e comissões, caixa do dia e confirmação pelo WhatsApp."
   // O endereço antigo saiu do ar: se ainda estiver gravado em /admin → SEO, vale o atual.
   const vale = (v?: string) => (v && !v.includes("saas-barbearia-salaodebeleza") ? v : undefined)
   const base = vale(seo.canonical_base) || "https://cliste.sysresearch.com.br"

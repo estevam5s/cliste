@@ -75,13 +75,13 @@ export function ProblemSolutionSection() {
         >
           <div className="inline-flex items-center px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-sm font-medium mb-6">
             <span className="w-2 h-2 bg-red-400 rounded-full mr-2 animate-pulse"></span>
-            O Problema Que Toda Empresa Enfrenta
+            Antes e depois
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white text-balance mb-4 sm:mb-6">
-            <span className="text-red-400">60-70%</span> dos Seus Leads Estão Escapando
+            A agenda no caderno <span className="text-red-400">cobra caro</span>
           </h2>
           <p className="text-base sm:text-lg md:text-xl text-white/70 max-w-3xl mx-auto font-light leading-relaxed">
-            Enquanto você está ocupado atendendo clientes, suas consultas online ficam sem resposta. Veja como resolvemos isso.
+            Horário anotado errado, comissão feita de cabeça e caixa que não bate. Veja o que muda.
           </p>
         </div>
 
@@ -98,14 +98,14 @@ export function ProblemSolutionSection() {
                 <div className="p-2 rounded-lg bg-red-500/20">
                   <AlertTriangle />
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-red-400">A Realidade</h3>
+                <h3 className="text-xl sm:text-2xl font-bold text-red-400">No caderno</h3>
               </div>
 
               {/* Key Stat */}
               <div className="bg-red-500/10 backdrop-blur-sm border border-red-500/20 rounded-xl p-4 sm:p-6 mb-6">
-                <div className="text-3xl sm:text-4xl font-bold text-red-400 mb-2">4+ Horas</div>
+                <div className="text-3xl sm:text-4xl font-bold text-red-400 mb-2">Fim do mês</div>
                 <p className="text-white/80 text-sm sm:text-base">
-                  Tempo médio de resposta, mas 78% dos clientes escolhem a primeira empresa que responde
+                  É quando a conta da comissão e do caixa aparece, somada à mão
                 </p>
               </div>
 
@@ -114,18 +114,18 @@ export function ProblemSolutionSection() {
                 <div className="flex items-start gap-3">
                   <div className="w-2 h-2 bg-red-400 rounded-full mt-2 flex-shrink-0"></div>
                   <p className="text-white/70 text-sm sm:text-base">
-                    Equipe perde consultas fora do horário comercial e fins de semana
+                    Dois clientes no mesmo horário porque ninguém viu a anotação
                   </p>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="w-2 h-2 bg-red-400 rounded-full mt-2 flex-shrink-0"></div>
                   <p className="text-white/70 text-sm sm:text-base">
-                    Ocupado atendendo clientes enquanto leads online esfriam
+                    Cliente que parou de voltar e ninguém percebeu
                   </p>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="w-2 h-2 bg-red-400 rounded-full mt-2 flex-shrink-0"></div>
-                  <p className="text-white/70 text-sm sm:text-base">Investimento em marketing desperdiçado em consultas sem resposta</p>
+                  <p className="text-white/70 text-sm sm:text-base">Lembrete que depende de alguém lembrar de escrever</p>
                 </div>
               </div>
             </div>
@@ -138,14 +138,14 @@ export function ProblemSolutionSection() {
                 <div className="p-2 rounded-lg bg-green-500/20">
                   <CheckCircle />
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-green-400">Nossa Solução</h3>
+                <h3 className="text-xl sm:text-2xl font-bold text-green-400">No Cliste</h3>
               </div>
 
               {/* Key Stat */}
               <div className="bg-green-500/10 backdrop-blur-sm border border-green-500/20 rounded-xl p-4 sm:p-6 mb-6">
-                <div className="text-3xl sm:text-4xl font-bold text-green-400 mb-2">24/7</div>
+                <div className="text-3xl sm:text-4xl font-bold text-green-400 mb-2">Na hora</div>
                 <p className="text-white/80 text-sm sm:text-base">
-                  Assistente de IA responde em segundos, agenda compromissos enquanto você dorme
+                  Concluiu o atendimento, a comissão e o caixa já estão certos
                 </p>
               </div>
 
@@ -153,38 +153,18 @@ export function ProblemSolutionSection() {
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
                   <CheckCircle />
-                  <p className="text-white/70 text-sm sm:text-base">Qualifica leads instantaneamente e agenda compromissos</p>
+                  <p className="text-white/70 text-sm sm:text-base">Aviso de conflito quando o barbeiro já está ocupado</p>
                 </div>
                 <div className="flex items-start gap-3">
                   <CheckCircle />
-                  <p className="text-white/70 text-sm sm:text-base">Integra com seu CRM e sistema de calendário</p>
+                  <p className="text-white/70 text-sm sm:text-base">Lista de clientes sumidos, com a mensagem de volta escrita</p>
                 </div>
                 <div className="flex items-start gap-3">
                   <CheckCircle />
-                  <p className="text-white/70 text-sm sm:text-base">Funciona em site, WhatsApp, e-mail e telefone</p>
+                  <p className="text-white/70 text-sm sm:text-base">Confirmação e lembrete prontos no WhatsApp, é só enviar</p>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* Stats Row */}
-        <div
-          className={`grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mb-12 sm:mb-16 transition-all duration-1000 delay-600 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          }`}
-        >
-          <div className="text-center bg-white/5 backdrop-blur-md border border-white/10 rounded-xl p-4 sm:p-6 hover:bg-white/10 transition-all duration-300">
-            <div className="text-2xl sm:text-3xl font-bold text-white mb-2">R$2.500+</div>
-            <p className="text-white/70 text-xs sm:text-sm">Valor médio por lead perdido</p>
-          </div>
-          <div className="text-center bg-white/5 backdrop-blur-md border border-white/10 rounded-xl p-4 sm:p-6 hover:bg-white/10 transition-all duration-300">
-            <div className="text-2xl sm:text-3xl font-bold text-white mb-2">78%</div>
-            <p className="text-white/70 text-xs sm:text-sm">Escolhem quem responde primeiro</p>
-          </div>
-          <div className="text-center bg-white/5 backdrop-blur-md border border-white/10 rounded-xl p-4 sm:p-6 hover:bg-white/10 transition-all duration-300">
-            <div className="text-2xl sm:text-3xl font-bold text-white mb-2">24/7</div>
-            <p className="text-white/70 text-xs sm:text-sm">Nossa IA nunca dorme</p>
           </div>
         </div>
 
@@ -195,17 +175,20 @@ export function ProblemSolutionSection() {
           }`}
         >
           <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-3 sm:mb-4 text-balance">
-            Pare de Perder Clientes Hoje
+            Quer ver com a agenda da sua barbearia?
           </h3>
           <p className="text-sm sm:text-base md:text-lg text-white/70 mb-6 sm:mb-8 max-w-2xl mx-auto font-light leading-relaxed">
-            Receba uma auditoria gratuita de tempo de resposta e veja exatamente quantos leads você está perdendo agora.
+            Conte quantas cadeiras você tem e como trabalha hoje. O acesso é liberado por convite.
           </p>
           <Button
+            asChild
             size="lg"
             className="bg-white text-black rounded-full px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg font-medium transition-all duration-300 hover:bg-gray-50 hover:scale-105 hover:shadow-lg group cursor-pointer"
           >
-            Obter Auditoria Gratuita
-            <ArrowRight />
+            <a href="/contato?assunto=acesso">
+              Pedir acesso
+              <ArrowRight />
+            </a>
           </Button>
         </div>
       </div>
