@@ -4,6 +4,7 @@ import type { ComponentProps, ReactNode } from "react"
 import { motion, useReducedMotion } from "framer-motion"
 import { openCookiePreferences } from "@/components/cookie-consent"
 import Image from "next/image"
+import { LEGAL_LINKS } from "@/lib/legal-links"
 
 interface FooterLink {
   title: string
@@ -35,13 +36,8 @@ const footerLinks: FooterSection[] = [
     ],
   },
   {
-    label: "Legal",
-    links: [
-      { title: "Política de Privacidade", href: "/privacidade" },
-      { title: "Termos de Uso", href: "/termos" },
-      { title: "LGPD", href: "/privacidade" },
-      { title: "Cookies", href: "/privacidade" },
-    ],
+    label: "Documentos",
+    links: LEGAL_LINKS.map(([href, title]) => ({ title, href })),
   },
 ]
 
@@ -84,7 +80,6 @@ export function Footer() {
 
       <div className="md:hidden mt-8 text-center space-y-2">
         <p className="text-muted-foreground text-sm">© {new Date().getFullYear()} Cliste. Todos os direitos reservados.</p>
-        <p className="text-muted-foreground text-xs">Desenvolvido por Humexa</p>
       </div>
 
       <div className="mt-10 pt-6 border-t border-foreground/10 w-full flex flex-col items-center gap-3">
@@ -95,7 +90,6 @@ export function Footer() {
           <button type="button" onClick={openCookiePreferences} className="underline-offset-4 hover:text-foreground hover:underline">Preferências de cookies</button>
         </div>
         <p className="text-muted-foreground text-xs text-center">Cliste, o sistema da barbearia · Suporte: contato@estevamsouza.com.br</p>
-        <p className="text-muted-foreground/70 text-[11px] text-center">Desenvolvido por Humexa</p>
       </div>
     </footer>
   )
@@ -110,16 +104,12 @@ type ViewAnimationProps = {
 function AnimatedContainer({ className, delay = 0.1, children }: ViewAnimationProps) {
   const shouldReduceMotion = useReducedMotion()
 
-  if (shouldReduceMotion) {
-    return children
-  }
-
   return (
     <motion.div
       initial={{ filter: "blur(4px)", translateY: -8, opacity: 0 }}
       whileInView={{ filter: "blur(0px)", translateY: 0, opacity: 1 }}
       viewport={{ once: true }}
-      transition={{ delay, duration: 0.8 }}
+      transition={shouldReduceMotion ? { duration: 0 } : { delay, duration: 0.8 }}
       className={className}
     >
       {children}

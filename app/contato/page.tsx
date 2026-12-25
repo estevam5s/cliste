@@ -3,7 +3,7 @@ import { GlassmorphismNav } from "@/components/glassmorphism-nav";
 import { Footer } from "@/components/footer";
 import { ContactForm } from "./contact-form";
 
-export const metadata = { title: "Contato · Cliste para barbearias", description: "Peça acesso ao Cliste para a sua barbearia ou fale com o suporte." };
+export const metadata = { title: "Contato", description: "Peça acesso ao Cliste para a sua barbearia ou fale com o suporte." };
 
 export default function ContatoPage() {
   return (

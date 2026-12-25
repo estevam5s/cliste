@@ -4,7 +4,7 @@ import { PricingPlans } from "@/components/pricing-plans";
 import { withBarberCopy } from "@/lib/plans-copy";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Planos e Preços · Cliste" };
+export const metadata = { title: "Planos e preços", description: "Planos do Cliste para barbearias, do autônomo à rede com várias unidades. Cancele quando quiser.", alternates: { canonical: "/planos" } };
 
 async function getPlans() {
   const admin = createClient(

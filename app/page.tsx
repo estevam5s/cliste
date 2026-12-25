@@ -9,6 +9,8 @@ import { PricingSection } from "@/components/pricing-section"
 import { CTASection } from "@/components/cta-section"
 import { Footer } from "@/components/footer"
 
+export const metadata = { alternates: { canonical: "/" } }
+
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-black overflow-hidden">

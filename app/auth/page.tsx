@@ -151,7 +151,7 @@ function Login() {
           )}
         </div>
         <p className="text-center text-xs text-[#6f675b]">
-          Protegido por Cloudflare Turnstile · <Link href="/privacidade" className="hover:underline">Privacidade</Link> · <Link href="/termos" className="hover:underline">Termos</Link>
+          Protegido por Cloudflare Turnstile · <Link href="/legal/privacidade" className="hover:underline">Privacidade</Link> · <Link href="/legal/termos" className="hover:underline">Termos</Link>
         </p>
       </section>
 

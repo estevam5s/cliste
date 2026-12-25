@@ -11,6 +11,7 @@ import { NavigationTransition } from "@/components/navigation-transition"
 import { VisitorTracker } from "@/components/visitor-tracker"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { Dancing_Script, Caveat } from "next/font/google"
+import { DadosDoSite } from "@/components/legal/dados-do-site";
 
 const dancingScript = Dancing_Script({
   subsets: ["latin"],
@@ -71,7 +72,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     metadataBase: new URL(base),
-    title,
+    title: { default: title, template: "%s · Cliste" },
     description,
     keywords,
     authors: [{ name: "Estevam Silva", url: "https://github.com/estevam5s" }],
@@ -95,7 +96,6 @@ export async function generateMetadata(): Promise<Metadata> {
     appleWebApp: { capable: true, statusBarStyle: "default", title: "Cliste" },
     verification: seo.gsc_verification ? { google: seo.gsc_verification } : undefined,
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 } },
-    alternates: { canonical: base },
   }
 }
 
@@ -145,7 +145,7 @@ export default async function RootLayout({
         )}
       
         <CookieConsent />
-      </body>
+      <DadosDoSite /></body>
     </html>
   )
 }

@@ -78,7 +78,7 @@ export function CookieConsent() {
               <span className="hidden size-11 shrink-0 place-items-center rounded-full bg-[#F2762E]/15 text-[#F2762E] sm:grid"><Cookie className="size-5" /></span>
               <div className="flex-1 text-sm leading-relaxed text-[#cfc6b6]">
                 <p id="ck-title" className="font-[650] text-[#F3EAD8]">Cookies, do jeito que você escolher</p>
-                <p className="mt-0.5">Usamos cookies essenciais para o login funcionar. Medição e marketing só entram se você permitir. Detalhes na <Link href="/privacidade" className="font-medium text-[#F2762E] underline-offset-2 hover:underline">Política de Privacidade</Link>.</p>
+                <p className="mt-0.5">Usamos cookies essenciais para o login funcionar. Medição e marketing só entram se você permitir. Detalhes na <Link href="/legal/privacidade" className="font-medium text-[#F2762E] underline-offset-2 hover:underline">Política de Privacidade</Link>.</p>
               </div>
               <div className="flex shrink-0 flex-wrap gap-2">
                 <button onClick={() => setPrefs(true)} className="h-10 rounded-full px-4 text-sm font-[600] text-[#cfc6b6] ring-1 ring-[rgba(243,234,216,.15)] transition hover:bg-white/5 hover:text-[#F3EAD8]">Personalizar</button>
