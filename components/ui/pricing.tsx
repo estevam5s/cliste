@@ -16,6 +16,7 @@ import { useMediaQuery } from "@/hooks/use-media-query";
 import { cn } from "@/lib/utils";
 import { supabase } from "@/lib/supabase";
 import { withBarberCopy, type DbPlan } from "@/lib/plans-copy";
+import { pedirAceite } from "@/lib/aceite";
 
 interface PricingProps {
   plans: DbPlan[];
@@ -74,10 +75,11 @@ export function Pricing({
     setLoading(p.slug);
     try {
       const { data: { session } } = await supabase.auth.getSession();
+      if (!(await pedirAceite(p.billing_type === "lifetime" ? "unico" : isMonthly ? "mensal" : "anual"))) return;
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${session?.access_token}` },
-        body: JSON.stringify({ plan_slug: p.slug, cycle: isMonthly ? "monthly" : "yearly" }),
+        body: JSON.stringify({ plan_slug: p.slug, cycle: isMonthly ? "monthly" : "yearly", aceite: true }),
       });
       const d = await res.json();
       if (d.url) window.location.href = d.url;

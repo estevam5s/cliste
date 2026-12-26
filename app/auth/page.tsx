@@ -8,6 +8,7 @@ import { supabase } from "@/lib/supabase";
 import { LogoMark } from "@/components/brand/logo";
 import { Turnstile, type TurnstileHandle } from "@/components/auth/turnstile";
 import { TURNSTILE_SITE_KEY } from "@/lib/turnstile-client";
+import { destinoSeguro } from "@/lib/destino";
 
 const PHOTOS = [
   "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1600&q=80",
@@ -27,7 +28,7 @@ export default function AuthPage() {
 function Login() {
   const router = useRouter();
   const params = useSearchParams();
-  const next = params.get("next") || "/dashboard";
+  const next = destinoSeguro(params.get("next"), "/dashboard");
   const [mode, setMode] = useState<"login" | "reset" | "sent">("login");
   const [email, setEmail] = useState("");
   const [pass, setPass] = useState("");

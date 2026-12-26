@@ -177,7 +177,9 @@ export const inRange = (iso: string | null, from: Date, to: Date) => {
 /** Exporta linhas como CSV (separador ; para abrir certo no Excel pt-BR). */
 export function downloadCsv(filename: string, rows: (string | number | null | undefined)[][]) {
   const esc = (v: any) => {
-    const s = v == null ? "" : String(v);
+    const cru = v == null ? "" : String(v);
+    // texto que começa com = + - @ viraria fórmula no Excel; número negativo passa
+    const s = /^[=+\-@\t\r]/.test(cru) && !/^-?[\d.,]+$/.test(cru) ? `'${cru}` : cru;
     return /[;"\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
   const blob = new Blob(["\ufeff" + rows.map((r) => r.map(esc).join(";")).join("\n")], { type: "text/csv;charset=utf-8" });

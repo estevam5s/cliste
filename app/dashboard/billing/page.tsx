@@ -7,6 +7,7 @@ import { supabase } from "@/lib/supabase";
 import { brl } from "@/lib/barber";
 import { Pricing } from "@/components/ui/pricing";
 import { Page, PageHeader, Panel, Skeleton, Chip } from "@/components/dash/ui";
+import { MeusDados } from "@/components/meus-dados";
 
 export default function BillingPage() {
   const [data, setData] = useState<any>(null);
@@ -71,6 +72,7 @@ export default function BillingPage() {
       <Panel i={2} className="mt-6" title={isAdmin ? "Planos da plataforma" : "Trocar de plano"} meta={isAdmin ? "Visão dos planos que as barbearias assinam. A conta de administrador já tem tudo do Enterprise." : "7 dias de teste nos planos pagos. Reembolso integral em até 7 dias após a cobrança."}>
         {plans.length ? <Pricing plans={plans} currentSlug={sub?.plan_slug || "inicial"} compact /> : !loading && <p className="text-sm text-muted-foreground">Não foi possível carregar os planos agora.</p>}
       </Panel>
+      <MeusDados token={async () => (await supabase.auth.getSession()).data.session?.access_token} />
     </Page>
   );
 }

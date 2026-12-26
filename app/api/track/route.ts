@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { admin } from "@/lib/billing-server";
 import { clientInfo } from "@/lib/audit";
+import { clientIp, rateLimit } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -15,6 +16,7 @@ function parseUA(ua: string) {
 // Registra um visitante (chamado do site). Enriquece com geolocalização por IP.
 export async function POST(req: Request) {
   try {
+    if (!(await rateLimit(`track:${clientIp(req)}`, 30, 60_000)).ok) return NextResponse.json({ ok: false });
     const { ip, user_agent } = clientInfo(req);
     const body = await req.json().catch(() => ({}));
     const ua = parseUA(user_agent || "");
@@ -32,8 +34,8 @@ export async function POST(req: Request) {
 
     await admin.from("visitors").insert({
       ip, ...geo, ...ua,
-      referrer: (body.referrer || "").slice(0, 300) || null,
-      path: (body.path || "/").slice(0, 200),
+      referrer: String(body.referrer || "").slice(0, 300) || null,
+      path: String(body.path || "/").slice(0, 200),
     });
     return NextResponse.json({ ok: true });
   } catch {

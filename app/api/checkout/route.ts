@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { stripe, admin, getUserFromReq, siteUrl, APP, TRIAL_DAYS } from "@/lib/billing-server";
+import { AVISO_PAGAMENTO, registrarAceite } from "@/lib/aceite-servidor";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -8,7 +9,8 @@ export async function POST(req: Request) {
   const user = await getUserFromReq(req);
   if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
-  const { plan_slug, cycle = "monthly" } = await req.json().catch(() => ({}));
+  const { plan_slug, cycle = "monthly", aceite } = await req.json().catch(() => ({}));
+  if (aceite !== true) return NextResponse.json({ error: "Aceite os termos para continuar." }, { status: 400 });
   if (!plan_slug) return NextResponse.json({ error: "plan_slug_required" }, { status: 400 });
 
   const { data: plan } = await admin.from("plans").select("*").eq("slug", plan_slug).single();
@@ -29,7 +31,9 @@ export async function POST(req: Request) {
   const base = siteUrl();
   const meta = { user_id: user.id, plan_slug, cycle: isLifetime ? "lifetime" : cycle, app: APP };
 
+  await registrarAceite(admin, user, `assinatura:${plan_slug}`);
   const session = await stripe.checkout.sessions.create({
+    custom_text: { submit: { message: isLifetime ? AVISO_PAGAMENTO.unico : AVISO_PAGAMENTO.assinatura } },
     mode: isLifetime ? "payment" : "subscription",
     customer: customerId,
     line_items: [{ price: priceId, quantity: 1 }],

@@ -1,4 +1,8 @@
+import { createHmac, timingSafeEqual } from "node:crypto";
+
 import { NextResponse } from "next/server";
+
+import { clientIp, rateLimit } from "@/lib/rate-limit";
 
 // Ponte entre o widget de suporte (UI estilo chat.html) e o Chatwoot self-hosted.
 // A API pública/widget do Chatwoot está indisponível nesse proxy, e a inbox
@@ -25,6 +29,18 @@ function configured() {
   return Boolean(CW_URL && CW_TOKEN && CW_INBOX);
 }
 
+// O número da conversa é sequencial no Chatwoot. O navegador recebe "numero.assinatura":
+// sem a assinatura certa não dá para ler nem escrever na conversa de outra pessoa.
+const assinar = (id: string) => createHmac("sha256", CW_TOKEN).update(`conversa:${id}`).digest("base64url").slice(0, 32);
+const chaveDe = (id: number) => `${id}.${assinar(String(id))}`;
+function numeroDe(chave: unknown): number | null {
+  const [id, marca = ""] = String(chave || "").split(".");
+  if (!/^\d+$/.test(id)) return null;
+  const a = Buffer.from(assinar(id));
+  const b = Buffer.from(marca);
+  return a.length === b.length && timingSafeEqual(a, b) ? Number(id) : null;
+}
+
 type CwMsg = { id: number; content: string | null; message_type: number; private?: boolean; content_type?: string };
 
 // mapeia as mensagens do Chatwoot para o formato do widget (só incoming/outgoing visíveis)
@@ -38,12 +54,13 @@ export async function POST(req: Request) {
   if (!configured()) {
     return NextResponse.json({ error: "Suporte indisponível no momento." }, { status: 503 });
   }
+  if (!(await rateLimit(`suporte:${clientIp(req)}`, 20, 60_000)).ok) return NextResponse.json({ error: "Muitas mensagens. Espere um minuto." }, { status: 429 });
   try {
     const body = await req.json().catch(() => ({}));
     const message = String(body?.message ?? "").trim().slice(0, 4000);
     const name = String(body?.name ?? "").slice(0, 80) || "Visitante do site";
     const email = String(body?.email ?? "").slice(0, 120) || null;
-    let conversationId: number | null = Number(body?.conversationId) || null;
+    let conversationId: number | null = numeroDe(body?.conversationId);
 
     if (!message) return NextResponse.json({ error: "Mensagem vazia." }, { status: 400 });
 
@@ -82,10 +99,10 @@ export async function POST(req: Request) {
     const mRes = await fetch(`${base()}/conversations/${conversationId}/messages`, { headers: cwHeaders(), cache: "no-store" });
     const mJson = await mRes.json().catch(() => ({}));
     const messages = mapMessages(mJson?.payload ?? mJson ?? []);
-    return NextResponse.json({ conversationId, messages });
+    return NextResponse.json({ conversationId: chaveDe(conversationId), messages });
   } catch (e) {
-    const msg = e instanceof Error ? e.message : "Erro no suporte.";
-    return NextResponse.json({ error: msg }, { status: 500 });
+    console.error("suporte", e);
+    return NextResponse.json({ error: "Suporte indisponível no momento." }, { status: 500 });
   }
 }
 
@@ -93,11 +110,11 @@ export async function POST(req: Request) {
 export async function GET(req: Request) {
   if (!configured()) return NextResponse.json({ messages: [], configured: false });
   try {
-    const conversationId = new URL(req.url).searchParams.get("conversationId");
+    const conversationId = numeroDe(new URL(req.url).searchParams.get("conversationId"));
     if (!conversationId) return NextResponse.json({ messages: [] });
     const mRes = await fetch(`${base()}/conversations/${conversationId}/messages`, { headers: cwHeaders(), cache: "no-store" });
     const mJson = await mRes.json().catch(() => ({}));
-    return NextResponse.json({ conversationId: Number(conversationId), messages: mapMessages(mJson?.payload ?? mJson ?? []) });
+    return NextResponse.json({ conversationId: chaveDe(conversationId), messages: mapMessages(mJson?.payload ?? mJson ?? []) });
   } catch {
     return NextResponse.json({ messages: [] });
   }

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { APP_NAME, isAdminEmail, requestOtp, verifyOtp, saveProof, hasValidProof } from "@/lib/tfa";
+import { destinoSeguro } from "@/lib/destino";
 
 // Página dedicada de 2FA (Telegram) para o admin. Autocontida e portável.
 export default function TwoFactorPage() {
@@ -12,7 +13,7 @@ export default function TwoFactorPage() {
   const [msg, setMsg] = useState("");
 
   const params = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : new URLSearchParams();
-  const redirect = params.get("redirect") || "/dashboard";
+  const redirect = destinoSeguro(params.get("redirect"), "/dashboard");
   const email = params.get("email") || "";
 
   useEffect(() => {

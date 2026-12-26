@@ -112,11 +112,6 @@ export default async function RootLayout({
   return (
     <html lang="pt-BR" className="dark">
       <body className={`font-sans antialiased ${dancingScript.variable} ${caveat.variable}`}><style dangerouslySetInnerHTML={{ __html: brandStyle }} /><ScrollFX />
-        {gtmId && (
-          <noscript>
-            <iframe src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`} height="0" width="0" style={{ display: "none", visibility: "hidden" }} />
-          </noscript>
-        )}
         <Suspense fallback={null}>
           <NavigationTransition />
           <PageTransition>{children}</PageTransition>

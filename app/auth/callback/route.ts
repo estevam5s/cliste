@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr"
 import { cookies } from "next/headers"
 import { NextResponse } from "next/server"
+import { destinoSeguro } from "@/lib/destino"
 
 export const dynamic = "force-dynamic"
 
@@ -11,7 +12,7 @@ export const dynamic = "force-dynamic"
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url)
   const code = searchParams.get("code")
-  const next = searchParams.get("next") ?? "/dashboard"
+  const next = destinoSeguro(searchParams.get("next"), "/dashboard")
 
   if (code) {
     const cookieStore = await cookies()

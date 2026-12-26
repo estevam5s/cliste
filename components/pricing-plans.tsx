@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, Loader2 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import { pedirAceite } from "@/lib/aceite";
 
 type Plan = {
   slug: string; name: string; description: string; billing_type: string;
@@ -41,10 +42,11 @@ export function PricingPlans({ plans, theme = "dark", currentSlug }: { plans: Pl
     try {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) { router.push(`/auth?next=/planos`); return; }
+      if (!(await pedirAceite(plan.billing_type === "lifetime" ? "unico" : cycle === "yearly" ? "anual" : "mensal"))) return;
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${session.access_token}` },
-        body: JSON.stringify({ plan_slug: plan.slug, cycle }),
+        body: JSON.stringify({ plan_slug: plan.slug, cycle, aceite: true }),
       });
       const d = await res.json();
       if (d.url) window.location.href = d.url;
