@@ -1,3 +1,4 @@
+import ChatSistema from "@/components/chat-sistema";
 import type React from "react"
 import { ScrollFX } from "@/components/scroll-fx";
 import { CookieConsent, ConsentGate } from "@/components/cookie-consent";
@@ -140,7 +141,7 @@ export default async function RootLayout({
         )}
       
         <CookieConsent />
-      <DadosDoSite /></body>
+      <DadosDoSite /><ChatSistema /></body>
     </html>
   )
 }
