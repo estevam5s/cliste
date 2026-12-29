@@ -1,3 +1,4 @@
+import Abertura from "@/components/abertura";
 import ChatSistema from "@/components/chat-sistema";
 import type React from "react"
 import { ScrollFX } from "@/components/scroll-fx";
@@ -112,7 +113,7 @@ export default async function RootLayout({
 
   return (
     <html lang="pt-BR" className="dark">
-      <body className={`font-sans antialiased ${dancingScript.variable} ${caveat.variable}`}><style dangerouslySetInnerHTML={{ __html: brandStyle }} /><ScrollFX />
+      <body className={`font-sans antialiased ${dancingScript.variable} ${caveat.variable}`}><Abertura /><style dangerouslySetInnerHTML={{ __html: brandStyle }} /><ScrollFX />
         <Suspense fallback={null}>
           <NavigationTransition />
           <PageTransition>{children}</PageTransition>
